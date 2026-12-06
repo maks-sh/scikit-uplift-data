@@ -4,7 +4,7 @@ Versioned dataset archives for [scikit-uplift](https://github.com/maks-sh/scikit
 
 ## Library dataset catalog
 
-Select a filename to download the archive from its tagged GitHub release. SHA-256 and MD5 are calculated over the compressed `.gz` file. [Dataset API](https://www.uplift-modeling.com/en/latest/api/datasets/index.html)
+Select a filename to download the archive from its tagged GitHub release. Checksums refer to the distributed asset bytes. [Dataset API](https://www.uplift-modeling.com/en/latest/api/datasets/index.html)
 
 | Dataset | Python loader | Release file | SHA-256 | MD5 |
 | --- | --- | --- | --- | --- |
@@ -16,6 +16,10 @@ Select a filename to download the archive from its tagged GitHub release. SHA-25
 | X5 RetailHero, customers | `fetch_x5()` | [`clients.csv.gz`](https://github.com/maks-sh/scikit-uplift-data/releases/download/x5-v1/clients.csv.gz) | `bfca1719b862735ae9816ed9bbba6924931c6a4dff761c481efe9addff458429` | `b9cdeb2806b732771de03e819b3354c5` |
 | X5 RetailHero, purchases | `fetch_x5()` | [`purchases.csv.gz`](https://github.com/maks-sh/scikit-uplift-data/releases/download/x5-v1/purchases.csv.gz) | `f280ae96125909f528218c5939763a05a169d6c742a18b53fcb6f422c04826f7` | `9930b62febb9b321b35d6dabc06d5bb1` |
 | Hillstrom / MineThatData | `fetch_hillstrom()` | [`hillstorm_no_indices.csv.gz`](https://github.com/maks-sh/scikit-uplift-data/releases/download/hillstrom-v1/hillstorm_no_indices.csv.gz) | `bab6578f60db5d792f1c2372c502f029152a5249cf5ea84390f3b7f885d7234f` | `a68a81291f53a14f4e29002629803ba3` |
+| Lazada voucher targeting | `fetch_lazada()` | [`lzd_data_public.zip`](https://github.com/maks-sh/scikit-uplift-data/releases/download/lazada-v1/lzd_data_public.zip) | `a657288e9a54539008004b321fcf986737e94aeea8468b9d70b96f6a974e73db` | `545bb0eae05cca58f0d813a990ed9cba` |
+| Orange Belgium churn | `fetch_orange()` | [`churn_uplift_anonymized.csv.gz`](https://github.com/maks-sh/scikit-uplift-data/releases/download/orange-v1/churn_uplift_anonymized.csv.gz) | `029179b40f33423cc29e590e41149d3842c264e6127dd8a4fe7eafc8093f112b` | `6934e2b5f684215bda654465900a8ea6` |
+| Gym attendance incentives | `fetch_gym()` | [`fitness_clean_deid.csv.gz`](https://github.com/maks-sh/scikit-uplift-data/releases/download/gym-v1/fitness_clean_deid.csv.gz) | `02d4309994f74baf35c2954196ba47f30c60a3d49283126f68c4b50d9b9ebb02` | `985ef23dc10fd7236230a9acfae26202` |
+| Criteo UVET | `fetch_criteo_uvet()` | [19 CSV.gz parts](https://github.com/maks-sh/scikit-uplift-data/releases/tag/criteo-uvet-v1) | [SHA256SUMS](https://github.com/maks-sh/scikit-uplift-data/releases/download/criteo-uvet-v1/SHA256SUMS) | — |
 
 Keep all three X5 files in the same cache directory. The `x5-v1` release includes recompressed `uplift_train.csv.gz` and `purchases.csv.gz`. `fetch_x5` in scikit-uplift 0.5.1 requires the older gzip MD5 values for those two files (`2720bbb659daa9e0989b2777b6a42d19` and `48d2de13428e24e8b61d66fef02957a8`, respectively). `clients.csv.gz` matches the 0.5.1 cache. [X5 release notes](https://github.com/maks-sh/scikit-uplift-data/releases/tag/x5-v1) · [0.5.1 loader](https://github.com/maks-sh/scikit-uplift/blob/v0.5.1/sklift/datasets/datasets.py#L257-L305)
 
@@ -31,3 +35,19 @@ The library's [MIT license](https://github.com/maks-sh/scikit-uplift/blob/master
 - **MegaFon.** MegaFon provided the 2021 Uplift Competition data. The competition lists its training CSV and other materials. A third party also lists a MegaFon release. The third-party file has no verified match to the loader's MD5. [Official competition data](https://ods.ai/tracks/df21-megafon/competitions/megafon-df21-comp/data) · [Third-party release](https://github.com/jszymon/uplift_sklearn_data/releases/tag/Megafon)
 - **X5 Retail Group.** The RetailHero competition lists `retailhero-uplift.zip` with the original CSVs and a baseline. [RetailHero data](https://ods.ai/competitions/x5-retailhero-uplift-modeling/data)
 - **Kevin Hillstrom / MineThatData.** Hillstrom published a CSV for the 2008 email analytics challenge and invited readers to analyze it. The loader uses the spelling `hillstorm` in its cache filename. [Original challenge and CSV link](https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html)
+
+- **Lazada voucher targeting.** Kailiang Zhong, Fengtong Xiao, Yan Ren, Yaorong Liang, Wenqing Yao, Xiaofeng Yang and Ling Cen released this voucher campaign dataset with [DESCN (KDD 2022)](https://arxiv.org/abs/2207.09920). This release mirrors their original ZIP byte for byte, including its [license and copyright notices](https://github.com/kailiang-zhong/DESCN/blob/main/data/Lazada_dataset/LICENSE). The archive contains 926,669 targeted training records and 181,669 randomized test records. [Data, source links and upstream MD5 checksums](https://github.com/kailiang-zhong/DESCN/tree/main/data/Lazada_dataset)
+- **Orange Belgium churn.** Orange Belgium provided the churn campaign data. Credit Théo Verhelst, Denis Mercier, Jeevan Shrestha, Gianluca Bontempi and the Machine Learning Group at ULB. This noncommercial research mirror losslessly gzip-compresses the CSV from the authors' repository. Decompression reproduces all original bytes. The file has 11,896 records. [Original dataset and citation](https://github.com/TheoVerhelst/Churn-Uplift-Dataset-Paper) · [OpenML license declaration (CC BY-NC-ND, version unspecified)](https://api.openml.org/api/v1/json/data/45580)
+- **Gym attendance incentives.** Copyright © 2026 Ebru Isgin, Simon Condliffe and Matt Saboe. *Gym Use Behavioral Economics Experiment*, version 1. The release applies lossless gzip compression to the complete 389-row CSV. The authors' two experiment flags identify 245 unique participants. [Dataset and DOI](https://doi.org/10.5281/zenodo.18866086) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- **Criteo UVET.** Credit Artem Betlei, Mariia Vladimirova, Victor Girou and Thibaud Rahier, *UVET: A Partitioning Approach for Continuous Treatment Assignment At Scale* (NeurIPS 2026). This noncommercial research mirror contains all 86,708,561 rows from [Criteo's official release](https://huggingface.co/datasets/criteo/uvet-benchmark/tree/d2701b0d23e1d30942c44e24bed0d88fbde23281). The source data and these release parts are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+### Reproducing UVET release parts
+
+The script reads one original CSV on standard input. Use a new output directory and verify the published SHA-256 manifest before distributing the parts. Gzip encoders can produce different compressed bytes from the same input.
+
+```sh
+mkdir uvet-parts
+python3 scripts/prepare_uvet.py train uvet-parts < uvet_benchmark_train.csv
+python3 scripts/prepare_uvet.py test uvet-parts < uvet_benchmark_test.csv
+(cd uvet-parts && shasum -a 256 -c ../checksums/criteo-uvet-v1.sha256)
+```
