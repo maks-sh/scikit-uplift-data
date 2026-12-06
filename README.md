@@ -4,6 +4,8 @@ Versioned dataset archives for [scikit-uplift](https://github.com/maks-sh/scikit
 
 ## Library dataset catalog
 
+[Compare uplift modeling datasets](https://www.uplift-modeling.com/en/latest/user_guide/datasets/index.html) to choose an experiment by treatment, outcome, size and reuse terms.
+
 Select a filename to download the archive from its tagged GitHub release. Checksums refer to the distributed asset bytes. [Dataset API](https://www.uplift-modeling.com/en/latest/api/datasets/index.html)
 
 | Dataset | Python loader | Release file | SHA-256 | MD5 |
