@@ -20,6 +20,7 @@ Select a filename to download the archive from its tagged GitHub release. Checks
 | Hillstrom / MineThatData | `fetch_hillstrom()` | [`hillstorm_no_indices.csv.gz`](https://github.com/maks-sh/scikit-uplift-data/releases/download/hillstrom-v1/hillstorm_no_indices.csv.gz) | `bab6578f60db5d792f1c2372c502f029152a5249cf5ea84390f3b7f885d7234f` | `a68a81291f53a14f4e29002629803ba3` |
 | Lazada voucher targeting | `fetch_lazada()` | [`lzd_data_public.zip`](https://github.com/maks-sh/scikit-uplift-data/releases/download/lazada-v1/lzd_data_public.zip) | `a657288e9a54539008004b321fcf986737e94aeea8468b9d70b96f6a974e73db` | `545bb0eae05cca58f0d813a990ed9cba` |
 | Orange Belgium churn | `fetch_orange()` | [`churn_uplift_anonymized.csv.gz`](https://github.com/maks-sh/scikit-uplift-data/releases/download/orange-v1/churn_uplift_anonymized.csv.gz) | `029179b40f33423cc29e590e41149d3842c264e6127dd8a4fe7eafc8093f112b` | `6934e2b5f684215bda654465900a8ea6` |
+| Michigan household experiment | `fetch_michigan()` | [`michigan-42238.tab.gz`](https://github.com/maks-sh/scikit-uplift-data/releases/download/michigan-v1/michigan-42238.tab.gz) | `c7587f36c7460bfb935b4c219dba73eaca60df8bf650d17ea1207d55c6a2c146` | `f365930b6c84a6964856f0ddff426aae` |
 | Gym attendance incentives | `fetch_gym()` | [`fitness_clean_deid.csv.gz`](https://github.com/maks-sh/scikit-uplift-data/releases/download/gym-v1/fitness_clean_deid.csv.gz) | `02d4309994f74baf35c2954196ba47f30c60a3d49283126f68c4b50d9b9ebb02` | `985ef23dc10fd7236230a9acfae26202` |
 | Criteo UVET | `fetch_criteo_uvet()` | [19 CSV.gz parts](https://github.com/maks-sh/scikit-uplift-data/releases/tag/criteo-uvet-v1) | [SHA256SUMS](https://github.com/maks-sh/scikit-uplift-data/releases/download/criteo-uvet-v1/SHA256SUMS) | — |
 
@@ -40,8 +41,20 @@ The library's [MIT license](https://github.com/maks-sh/scikit-uplift/blob/master
 
 - **Lazada voucher targeting.** Kailiang Zhong, Fengtong Xiao, Yan Ren, Yaorong Liang, Wenqing Yao, Xiaofeng Yang and Ling Cen released this voucher campaign dataset with [DESCN (KDD 2022)](https://arxiv.org/abs/2207.09920). This release mirrors their original ZIP byte for byte, including its [license and copyright notices](https://github.com/kailiang-zhong/DESCN/blob/main/data/Lazada_dataset/LICENSE). The archive contains 926,669 targeted training records and 181,669 randomized test records. [Data, source links and upstream MD5 checksums](https://github.com/kailiang-zhong/DESCN/tree/main/data/Lazada_dataset)
 - **Orange Belgium churn.** Orange Belgium provided the churn campaign data. Credit Théo Verhelst, Denis Mercier, Jeevan Shrestha, Gianluca Bontempi and the Machine Learning Group at ULB. This noncommercial research mirror losslessly gzip-compresses the CSV from the authors' repository. Decompression reproduces all original bytes. The file has 11,896 records. [Original dataset and citation](https://github.com/TheoVerhelst/Churn-Uplift-Dataset-Paper) · [OpenML license declaration (CC BY-NC-ND, version unspecified)](https://api.openml.org/api/v1/json/data/45580)
+- **Michigan household experiment.** Alan S. Gerber, Donald P. Green and Christopher W. Larimer (2010). *Social Pressure and Voter Turnout: Evidence from a Large-Scale Field Experiment*. [Yale Dataverse, V2](https://doi.org/10.60600/YU/CGMWNW), [file 42238](https://dataverse.yale.edu/api/access/datafile/42238/metadata), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The 2,332,374-byte archive decompresses to the complete 20,061,989-byte TAB including its header, 344,084 rows and all 16 columns in source order. [Checksums](checksums/michigan-v1.sha256) · [Reproduction script](scripts/prepare_michigan.py). Respect privacy and the [Yale Dataverse terms](https://researchdata.yale.edu/yale-dataverse-terms-of-use). Do not attempt re-identification.
 - **Gym attendance incentives.** Copyright © 2026 Ebru Isgin, Simon Condliffe and Matt Saboe. *Gym Use Behavioral Economics Experiment*, version 1. The release applies lossless gzip compression to the complete 389-row CSV. The authors' two experiment flags identify 245 unique participants. [Dataset and DOI](https://doi.org/10.5281/zenodo.18866086) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **Criteo UVET.** Credit Artem Betlei, Mariia Vladimirova, Victor Girou and Thibaud Rahier, *UVET: A Partitioning Approach for Continuous Treatment Assignment At Scale* (NeurIPS 2026). This noncommercial research mirror contains all 86,708,561 rows from [Criteo's official release](https://huggingface.co/datasets/criteo/uvet-benchmark/tree/d2701b0d23e1d30942c44e24bed0d88fbde23281). The source data and these release parts are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+### Reproducing the Michigan archive
+
+Download the [Yale TAB export](https://dataverse.yale.edu/api/access/datafile/42238) into a private directory as `michigan-42238.tab`, including its header. From this repository, run the following commands with the path to that directory. The reference build used CPython 3.12.16 and zlib 1.4, level 9, a zero timestamp and no embedded filename. Other encoders may produce different compressed bytes.
+
+```sh
+study=/path/to/private/directory
+repo="$PWD"
+python3 scripts/prepare_michigan.py "$study/michigan-42238.tab" "$study/michigan-42238.tab.gz"
+(cd "$study" && shasum -a 256 -c "$repo/checksums/michigan-v1.sha256")
+```
 
 ### Reproducing UVET release parts
 
